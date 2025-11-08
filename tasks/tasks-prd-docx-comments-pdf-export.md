@@ -23,7 +23,7 @@
 
 ## Tasks
 
-- [ ] 1.0 Project Setup and Dependencies
+- [x] 1.0 Project Setup and Dependencies
   - [x] 1.1 Initialize npm project with `npm init -y`
   - [x] 1.2 Install Express and middleware: `npm install express multer`
   - [x] 1.3 Research and install DOCX parsing library (evaluate `mammoth` vs `docx` vs `docx-parser`)
@@ -34,12 +34,12 @@
   - [x] 1.8 Create basic `README.md` with setup instructions
 
 - [ ] 2.0 Build File Upload Interface
-  - [ ] 2.1 Create `public/index.html` with file upload form (accept `.docx` files only)
-  - [ ] 2.2 Add basic CSS styling for clean, functional UI
-  - [ ] 2.3 Add client-side JavaScript for file validation (file type and size check)
-  - [ ] 2.4 Add loading/progress indicator (spinner or progress message)
-  - [ ] 2.5 Add success and error message display areas
-  - [ ] 2.6 Configure Express to serve static files from `public/` directory
+  - [x] 2.1 Create `public/index.html` with file upload form (accept `.docx` files only)
+  - [x] 2.2 Add basic CSS styling for clean, functional UI
+  - [x] 2.3 Add client-side JavaScript for file validation (file type and size check)
+  - [x] 2.4 Add loading/progress indicator (spinner or progress message)
+  - [x] 2.5 Add success and error message display areas
+  - [x] 2.6 Configure Express to serve static files from `public/` directory
 
 - [ ] 3.0 Implement DOCX Parsing and Comment Extraction
   - [ ] 3.1 Create `lib/docxParser.js` module

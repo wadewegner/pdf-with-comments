@@ -1,14 +1,16 @@
 {
   "name": "docx-comments-extraction",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "server.js",
   "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
+  "keywords": ["docx", "comments", "pdf", "extraction", "word"],
   "author": "",
   "license": "ISC",
-  "description": "",
+  "description": "Extract comments from DOCX files and generate PDFs with inline comments",
   "dependencies": {
     "express": "^5.1.0",
     "jszip": "^3.10.1",
