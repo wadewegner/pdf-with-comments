@@ -53,7 +53,7 @@
   - [x] 3.9 Return structured data object with content and comments mapped by position
   - [x] 3.10 Add logging to verify all comments are extracted
 
-- [ ] 4.0 Implement Comment Merging and Markdown Conversion
+- [x] 4.0 Implement Comment Merging and Markdown Conversion
   - [x] 4.1 Create `lib/commentMerger.js` module
   - [x] 4.2 Create `lib/markdownConverter.js` module
   - [x] 4.3 Design LLM-optimized comment format (e.g., `[COMMENT by Author on Date]` with separators)
@@ -67,14 +67,14 @@
   - [x] 4.11 Return complete merged markdown document
 
 - [ ] 5.0 Implement PDF Generation and Download
-  - [ ] 5.1 Create `lib/pdfGenerator.js` module
-  - [ ] 5.2 Convert markdown to HTML (if using puppeteer approach)
-  - [ ] 5.3 Apply CSS styling to HTML for readable PDF output
-  - [ ] 5.4 Configure PDF generation settings (page size, margins, fonts)
-  - [ ] 5.5 Generate PDF from processed content
-  - [ ] 5.6 Write PDF to `output/` directory with unique filename
-  - [ ] 5.7 Implement file download response in Express route
-  - [ ] 5.8 Test PDF output with sample DOCX files containing comments
+  - [x] 5.1 Create `lib/pdfGenerator.js` module
+  - [x] 5.2 Convert markdown to HTML (if using puppeteer approach)
+  - [x] 5.3 Apply CSS styling to HTML for readable PDF output
+  - [x] 5.4 Configure PDF generation settings (page size, margins, fonts)
+  - [x] 5.5 Generate PDF from processed content
+  - [x] 5.6 Write PDF to `output/` directory with unique filename
+  - [x] 5.7 Implement file download response in Express route
+  - [x] 5.8 Test PDF output with sample DOCX files containing comments
 
 - [ ] 6.0 Error Handling and Edge Cases
   - [ ] 6.1 Add try-catch blocks around all async operations

@@ -3,6 +3,11 @@ const multer = require('multer');
 const path = require('path');
 const fs = require('fs').promises;
 
+// Import our modules
+const DocxParser = require('./lib/docxParser');
+const CommentMerger = require('./lib/commentMerger');
+const PdfGenerator = require('./lib/pdfGenerator');
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -39,28 +44,77 @@ app.get('/health', (req, res) => {
     res.json({ status: 'ok' });
 });
 
-// Upload endpoint (placeholder - will be implemented in later tasks)
+// Upload endpoint - processes DOCX and generates PDF
 app.post('/upload', upload.single('docx'), async (req, res) => {
+    let uploadedFilePath = null;
+    let pdfFilePath = null;
+
     try {
         if (!req.file) {
             return res.status(400).json({ error: 'No file uploaded' });
         }
 
+        console.log('\n=== Processing DOCX File ===');
         console.log('File uploaded:', req.file.originalname);
         console.log('Saved as:', req.file.filename);
         console.log('Size:', req.file.size, 'bytes');
 
-        // TODO: Implement DOCX parsing and PDF generation
-        // For now, just return a simple response
-        res.status(501).json({ 
-            error: 'PDF generation not yet implemented',
-            message: 'File uploaded successfully, but processing is not yet available',
-            file: req.file.originalname
+        uploadedFilePath = req.file.path;
+
+        // Step 1: Parse DOCX file
+        console.log('\n=== Step 1: Parsing DOCX ===');
+        const parser = new DocxParser();
+        const parsedData = await parser.parse(uploadedFilePath);
+        console.log(`✓ Parsed document with ${parsedData.content.length} elements`);
+        console.log(`✓ Found ${parsedData.comments.length} comments`);
+
+        // Step 2: Merge comments into document content
+        console.log('\n=== Step 2: Merging Comments ===');
+        const merger = new CommentMerger();
+        const markdown = merger.merge(parsedData);
+        console.log(`✓ Generated markdown with inline comments`);
+
+        // Step 3: Generate PDF from markdown
+        console.log('\n=== Step 3: Generating PDF ===');
+        const generator = new PdfGenerator();
+        const outputFilename = req.file.filename.replace('.docx', '_with_comments.pdf');
+        pdfFilePath = path.join('output', outputFilename);
+        await generator.generate(markdown, pdfFilePath);
+        console.log(`✓ PDF generated: ${outputFilename}`);
+
+        // Step 4: Send PDF to client
+        console.log('\n=== Step 4: Sending PDF ===');
+        res.download(pdfFilePath, req.file.originalname.replace('.docx', '_with_comments.pdf'), async (err) => {
+            // Cleanup uploaded file and generated PDF after download
+            if (uploadedFilePath) {
+                await fs.unlink(uploadedFilePath).catch(e => console.error('Cleanup error:', e));
+            }
+            if (pdfFilePath) {
+                await fs.unlink(pdfFilePath).catch(e => console.error('Cleanup error:', e));
+            }
+
+            if (err) {
+                console.error('Download error:', err);
+            } else {
+                console.log('✓ PDF sent successfully\n');
+            }
         });
 
     } catch (error) {
-        console.error('Upload error:', error);
-        res.status(500).json({ error: error.message || 'Upload failed' });
+        console.error('\n❌ Processing error:', error);
+        
+        // Cleanup on error
+        if (uploadedFilePath) {
+            await fs.unlink(uploadedFilePath).catch(e => console.error('Cleanup error:', e));
+        }
+        if (pdfFilePath) {
+            await fs.unlink(pdfFilePath).catch(e => console.error('Cleanup error:', e));
+        }
+
+        res.status(500).json({ 
+            error: error.message || 'Failed to process document',
+            details: error.stack
+        });
     }
 });
 
