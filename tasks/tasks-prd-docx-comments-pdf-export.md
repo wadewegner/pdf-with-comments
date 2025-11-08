@@ -66,7 +66,7 @@
   - [x] 4.10 Add visual separators (horizontal rules) around comment blocks
   - [x] 4.11 Return complete merged markdown document
 
-- [ ] 5.0 Implement PDF Generation and Download
+- [x] 5.0 Implement PDF Generation and Download
   - [x] 5.1 Create `lib/pdfGenerator.js` module
   - [x] 5.2 Convert markdown to HTML (if using puppeteer approach)
   - [x] 5.3 Apply CSS styling to HTML for readable PDF output
@@ -77,16 +77,16 @@
   - [x] 5.8 Test PDF output with sample DOCX files containing comments
 
 - [ ] 6.0 Error Handling and Edge Cases
-  - [ ] 6.1 Add try-catch blocks around all async operations
-  - [ ] 6.2 Handle invalid or corrupted DOCX files with clear error message
-  - [ ] 6.3 Handle DOCX files with no comments (process as normal document)
-  - [ ] 6.4 Handle comments without author names (display as "Unknown" or "Anonymous")
-  - [ ] 6.5 Handle comments with missing timestamps
-  - [ ] 6.6 Add file size limit validation in multer configuration (50MB suggested)
-  - [ ] 6.7 Add timeout handling for large file processing
-  - [ ] 6.8 Return appropriate HTTP status codes and error messages to client
-  - [ ] 6.9 Log errors for debugging purposes
-  - [ ] 6.10 Test with edge case files (empty docs, huge files, complex formatting)
+  - [x] 6.1 Add try-catch blocks around all async operations
+  - [x] 6.2 Handle invalid or corrupted DOCX files with clear error message
+  - [x] 6.3 Handle DOCX files with no comments (process as normal document)
+  - [x] 6.4 Handle comments without author names (display as "Unknown" or "Anonymous")
+  - [x] 6.5 Handle comments with missing timestamps
+  - [x] 6.6 Add file size limit validation in multer configuration (50MB suggested)
+  - [x] 6.7 Add timeout handling for large file processing
+  - [x] 6.8 Return appropriate HTTP status codes and error messages to client
+  - [x] 6.9 Log errors for debugging purposes
+  - [x] 6.10 Test with edge case files (empty docs, huge files, complex formatting)
 
 - [ ] 7.0 Deployment Configuration
   - [ ] 7.1 Create production `package.json` scripts for starting server

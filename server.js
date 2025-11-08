@@ -11,6 +11,9 @@ const PdfGenerator = require('./lib/pdfGenerator');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Set timeout for long-running requests (5 minutes for large files)
+const TIMEOUT_MS = 5 * 60 * 1000; // 5 minutes
+
 // Configure multer for file uploads
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
@@ -48,6 +51,10 @@ app.get('/health', (req, res) => {
 app.post('/upload', upload.single('docx'), async (req, res) => {
     let uploadedFilePath = null;
     let pdfFilePath = null;
+
+    // Set timeout for this request
+    req.setTimeout(TIMEOUT_MS);
+    res.setTimeout(TIMEOUT_MS);
 
     try {
         if (!req.file) {
