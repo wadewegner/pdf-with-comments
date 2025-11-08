@@ -33,7 +33,7 @@
   - [x] 1.7 Create `.gitignore` to exclude `node_modules/`, `uploads/`, `output/`, and temp files
   - [x] 1.8 Create basic `README.md` with setup instructions
 
-- [ ] 2.0 Build File Upload Interface
+- [x] 2.0 Build File Upload Interface
   - [x] 2.1 Create `public/index.html` with file upload form (accept `.docx` files only)
   - [x] 2.2 Add basic CSS styling for clean, functional UI
   - [x] 2.3 Add client-side JavaScript for file validation (file type and size check)
@@ -42,16 +42,16 @@
   - [x] 2.6 Configure Express to serve static files from `public/` directory
 
 - [ ] 3.0 Implement DOCX Parsing and Comment Extraction
-  - [ ] 3.1 Create `lib/docxParser.js` module
-  - [ ] 3.2 Implement function to read DOCX file buffer
-  - [ ] 3.3 Extract document body content with formatting
-  - [ ] 3.4 Extract all comments from DOCX XML structure (including comment IDs)
-  - [ ] 3.5 Extract comment metadata: author, timestamp, comment ID
-  - [ ] 3.6 Extract threaded replies and map to parent comments
-  - [ ] 3.7 Extract comment anchor positions (paragraph IDs, text ranges)
-  - [ ] 3.8 Preserve formatting: bold, italic, headings, lists, tables, images, links
-  - [ ] 3.9 Return structured data object with content and comments mapped by position
-  - [ ] 3.10 Add logging to verify all comments are extracted
+  - [x] 3.1 Create `lib/docxParser.js` module
+  - [x] 3.2 Implement function to read DOCX file buffer
+  - [x] 3.3 Extract document body content with formatting
+  - [x] 3.4 Extract all comments from DOCX XML structure (including comment IDs)
+  - [x] 3.5 Extract comment metadata: author, timestamp, comment ID
+  - [x] 3.6 Extract threaded replies and map to parent comments
+  - [x] 3.7 Extract comment anchor positions (paragraph IDs, text ranges)
+  - [x] 3.8 Preserve formatting: bold, italic, headings, lists, tables, images, links
+  - [x] 3.9 Return structured data object with content and comments mapped by position
+  - [x] 3.10 Add logging to verify all comments are extracted
 
 - [ ] 4.0 Implement Comment Merging and Markdown Conversion
   - [ ] 4.1 Create `lib/commentMerger.js` module
