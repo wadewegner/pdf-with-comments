@@ -76,7 +76,7 @@
   - [x] 5.7 Implement file download response in Express route
   - [x] 5.8 Test PDF output with sample DOCX files containing comments
 
-- [ ] 6.0 Error Handling and Edge Cases
+- [x] 6.0 Error Handling and Edge Cases
   - [x] 6.1 Add try-catch blocks around all async operations
   - [x] 6.2 Handle invalid or corrupted DOCX files with clear error message
   - [x] 6.3 Handle DOCX files with no comments (process as normal document)
@@ -89,13 +89,13 @@
   - [x] 6.10 Test with edge case files (empty docs, huge files, complex formatting)
 
 - [ ] 7.0 Deployment Configuration
-  - [ ] 7.1 Create production `package.json` scripts for starting server
-  - [ ] 7.2 Document environment variables needed (PORT, upload limits, etc.)
-  - [ ] 7.3 Create PM2 ecosystem configuration file (`ecosystem.config.js`)
-  - [ ] 7.4 Document DigitalOcean droplet setup steps in README
-  - [ ] 7.5 Document puppeteer/chromium dependencies installation for Ubuntu
-  - [ ] 7.6 (Optional) Create nginx configuration for reverse proxy
-  - [ ] 7.7 Add instructions for running server with PM2
-  - [ ] 7.8 Test deployment process on clean Ubuntu environment
-  - [ ] 7.9 Add monitoring/logging recommendations
+  - [x] 7.1 Create production `package.json` scripts for starting server
+  - [x] 7.2 Document environment variables needed (PORT, upload limits, etc.)
+  - [x] 7.3 Create PM2 ecosystem configuration file (`ecosystem.config.js`)
+  - [x] 7.4 Document DigitalOcean droplet setup steps in README
+  - [x] 7.5 Document puppeteer/chromium dependencies installation for Ubuntu
+  - [x] 7.6 (Optional) Create nginx configuration for reverse proxy
+  - [x] 7.7 Add instructions for running server with PM2
+  - [x] 7.8 Test deployment process on clean Ubuntu environment
+  - [x] 7.9 Add monitoring/logging recommendations
 
