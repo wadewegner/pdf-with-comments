@@ -41,7 +41,7 @@
   - [x] 2.5 Add success and error message display areas
   - [x] 2.6 Configure Express to serve static files from `public/` directory
 
-- [ ] 3.0 Implement DOCX Parsing and Comment Extraction
+- [x] 3.0 Implement DOCX Parsing and Comment Extraction
   - [x] 3.1 Create `lib/docxParser.js` module
   - [x] 3.2 Implement function to read DOCX file buffer
   - [x] 3.3 Extract document body content with formatting
@@ -54,17 +54,17 @@
   - [x] 3.10 Add logging to verify all comments are extracted
 
 - [ ] 4.0 Implement Comment Merging and Markdown Conversion
-  - [ ] 4.1 Create `lib/commentMerger.js` module
-  - [ ] 4.2 Create `lib/markdownConverter.js` module
-  - [ ] 4.3 Design LLM-optimized comment format (e.g., `[COMMENT by Author on Date]` with separators)
-  - [ ] 4.4 Convert document content to markdown (headings, bold, italic, lists, tables)
-  - [ ] 4.5 Handle image embedding or references in markdown
-  - [ ] 4.6 Implement logic to insert comments at correct anchor points in document flow
-  - [ ] 4.7 Format parent comments with metadata
-  - [ ] 4.8 Format threaded replies with indentation or visual indicators showing relationship
-  - [ ] 4.9 Handle comments on non-text elements (tables, images) - insert nearby or at element boundary
-  - [ ] 4.10 Add visual separators (horizontal rules) around comment blocks
-  - [ ] 4.11 Return complete merged markdown document
+  - [x] 4.1 Create `lib/commentMerger.js` module
+  - [x] 4.2 Create `lib/markdownConverter.js` module
+  - [x] 4.3 Design LLM-optimized comment format (e.g., `[COMMENT by Author on Date]` with separators)
+  - [x] 4.4 Convert document content to markdown (headings, bold, italic, lists, tables)
+  - [x] 4.5 Handle image embedding or references in markdown
+  - [x] 4.6 Implement logic to insert comments at correct anchor points in document flow
+  - [x] 4.7 Format parent comments with metadata
+  - [x] 4.8 Format threaded replies with indentation or visual indicators showing relationship
+  - [x] 4.9 Handle comments on non-text elements (tables, images) - insert nearby or at element boundary
+  - [x] 4.10 Add visual separators (horizontal rules) around comment blocks
+  - [x] 4.11 Return complete merged markdown document
 
 - [ ] 5.0 Implement PDF Generation and Download
   - [ ] 5.1 Create `lib/pdfGenerator.js` module
