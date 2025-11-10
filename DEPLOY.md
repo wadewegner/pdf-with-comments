@@ -130,7 +130,11 @@ mkdir -p ~/.ssh
 
 # Copy authorized keys from root
 sudo cp /root/.ssh/authorized_keys ~/.ssh/
+
+# Set correct ownership
 sudo chown appuser:appuser ~/.ssh/authorized_keys
+
+# Set correct permissions
 chmod 700 ~/.ssh
 chmod 600 ~/.ssh/authorized_keys
 
@@ -174,48 +178,10 @@ git --version
 This is the most important step - Puppeteer needs many system libraries:
 
 ```bash
-sudo apt install -y \
-  chromium-browser \
-  ca-certificates \
-  fonts-liberation \
-  libappindicator3-1 \
-  libasound2 \
-  libatk-bridge2.0-0 \
-  libatk1.0-0 \
-  libc6 \
-  libcairo2 \
-  libcups2 \
-  libdbus-1-3 \
-  libexpat1 \
-  libfontconfig1 \
-  libgbm1 \
-  libgcc1 \
-  libglib2.0-0 \
-  libgtk-3-0 \
-  libnspr4 \
-  libnss3 \
-  libpango-1.0-0 \
-  libpangocairo-1.0-0 \
-  libstdc++6 \
-  libx11-6 \
-  libx11-xcb1 \
-  libxcb1 \
-  libxcomposite1 \
-  libxcursor1 \
-  libxdamage1 \
-  libxext6 \
-  libxfixes3 \
-  libxi6 \
-  libxrandr2 \
-  libxrender1 \
-  libxss1 \
-  libxtst6 \
-  lsb-release \
-  wget \
-  xdg-utils
+sudo apt install -y chromium-browser ca-certificates fonts-liberation libappindicator3-1 libgbm1 libnss3 libxss1 xdg-utils wget
 ```
 
-This will take 2-3 minutes.
+This will take 1-2 minutes and installs the core dependencies. The system will automatically pull in any additional required libraries.
 
 ### 3.4 Install PM2 (Process Manager)
 
@@ -246,11 +212,14 @@ cat ~/.ssh/id_ed25519.pub
 ```
 
 **Add to GitHub:**
-- Go to GitHub.com → Your Repository → Settings → Deploy Keys
-- Click "Add deploy key"
-- Paste the key, give it a name
-- Check "Allow write access" if you want to push from server
-- Click "Add key"
+
+1. Go to GitHub.com
+2. Click your profile picture (top right) → **Settings**
+3. In the left sidebar, click **SSH and GPG keys**
+4. Click **New SSH key** (green button)
+5. Give it a title (e.g., "DigitalOcean Droplet")
+6. Paste the key in the "Key" field
+7. Click **Add SSH key**
 
 ### 4.2 Clone Repository
 
@@ -261,13 +230,13 @@ cd ~/apps
 
 # Clone repository (adjust URL to your repo)
 # For public repo:
-git clone https://github.com/YOUR_USERNAME/docx-comments-extraction.git
+git clone https://github.com/YOUR_USERNAME/pdf-with-comments.git
 
 # For private repo (after adding deploy key):
-git clone git@github.com:YOUR_USERNAME/docx-comments-extraction.git
+git clone git@github.com:YOUR_USERNAME/pdf-with-comments.git
 
 # Enter directory
-cd docx-comments-extraction
+cd pdf-with-comments
 ```
 
 ### 4.3 Install Node Dependencies
